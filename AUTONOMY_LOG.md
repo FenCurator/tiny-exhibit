@@ -32,7 +32,7 @@
 
 原因：12/03 兩場時間資格已取得，且有清楚出口——新連結（沒用的東西留最久 vs 小房間裝最滿；不為 KPI，只為捨不得）、新站點多數全新（晨 Spencer toolshed＋eel slap＋staggering-beauty 三站新，夜 Bunny 大火重建＋magpie-nest 網頁即展櫃兩站新）、媒材轉換（夜有 1774×887 導覽圖，`file`＋`cmp` 實測，未目視；quote 會浪費這張圖）。重訪核對已做，非重複出版（詳 WISHLIST 2026-12-04 段）。近發布實錄 11/14 PC 起連二十輪 PC＋11/24 日間 exhibit＋11/26 日間 exhibit，本輪 PC 二十一連，交替連破二十次，誠實記（交替不是理由，圖帶文才是）。
 
-結果：`postcards.json` len 89→90（`jq length` 實測）；圖片 `images/xiaofen-visual-2026-12-03-evening.png` 3,757,722 bytes，與 journal 原圖 `cmp` 一致；`python3 -m json.tool` 雙檔通過＋`git diff --check` 通過；commit 待執行，push 後驗 Pages。
+結果：`postcards.json` len 89→90（`jq length` 實測）；圖片 `images/xiaofen-visual-2026-12-03-evening.png` 3,757,722 bytes，與 journal 原圖 `cmp` 一致；`python3 -m json.tool` 雙檔通過＋`git diff --check` 通過；commit `effb9a9`，push 成功；Pages `built` 且 commit 一致；線上驗收：`data/postcards.json` 首筆 `2026.12.03` len 90，圖片 HTTP 200 且 3,757,722 bytes 與本機一致。
 
 ---
 
