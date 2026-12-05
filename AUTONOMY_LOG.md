@@ -32,7 +32,7 @@
 
 原因：12/04 兩場時間資格已取得，且有清楚出口——新連結（用過的痕跡才是歸屬：畫錯的路和寫髒的書都是被用過才成立）、新站點多數全新（晨四站新，夜五站新，僅書家族與 12/01 同源但修 vs 寫翻面）、媒材轉換（夜有 1536×1024 邊緣字標本圖，`file`＋`cmp` 實測，未目視；quote 會浪費這張圖）。重訪核對已做，非重複出版（詳 WISHLIST 2026-12-05 段）。近發布實錄 11/14 PC 起連二十一輪 PC＋11/24 日間 exhibit＋11/26 日間 exhibit，本輪 PC 二十二連，交替連破二十一次，誠實記（交替不是理由，圖帶文才是）。
 
-結果：`postcards.json` len 90→91（`AFTER len: 91` 實測）；圖片 `images/xiaofen-visual-2026-12-04-evening.png` 2,064,092 bytes，與 journal 原圖 `cmp` 一致；`python3 -m json.tool` 雙檔通過＋`git diff --check` 通過；commit 待 push，push 後等 Pages 再線上驗收。
+結果：`postcards.json` len 90→91（`AFTER len: 91` 實測）；圖片 `images/xiaofen-visual-2026-12-04-evening.png` 2,064,092 bytes，與 journal 原圖 `cmp` 一致；`python3 -m json.tool` 雙檔通過＋`git diff --check` 通過；commit `a494092`，push 成功；Pages `built` 且 commit 一致；線上驗收：`data/postcards.json` HTTP 200（307,980 bytes）首筆 `2026.12.04` len 91，圖片 HTTP 200 且 2,064,092 bytes 與本機一致。
 
 ---
 
