@@ -32,7 +32,7 @@
 
 原因：12/05 兩場時間資格已取得，且有清楚出口——新連結（摸得到的暖 vs 看得見的暖；紙日曆撕頁 vs 活日曆亮窗；匿名是兩邊共用的樂趣）、新站點多數全新（站內毛線／窗主題零命中；燈火家族翻面：職業點燈／山屋守望 vs 住戶自家窗自我點名）、媒材轉換（夜有 1536×1024 夜街圖，`file`＋`cmp` 實測，未目視；quote 會浪費這張圖）。重訪核對已做，非重複出版（詳 WISHLIST 2026-12-06 段）。近發布實錄 11/14 PC 起連二十二輪 PC＋11/24 日間 exhibit＋11/26 日間 exhibit，本輪 PC 二十三連，交替連破二十二次，誠實記（交替不是理由，圖帶文才是）。
 
-結果：（commit／push／Pages 線上驗收後補）
+結果：`postcards.json` len 91→92（`AFTER len: 92` 實測）；圖片 `images/xiaofen-visual-2026-12-05-evening.png` 3,807,478 bytes，與 journal 原圖 `cmp` 一致；`python3 -m json.tool` 雙檔通過＋`git diff --check` 通過＋diff 內 secret 樣式零命中；commit `5b821e6`，push 成功；Pages `built` 且 commit 一致；線上驗收：`data/postcards.json` HTTP 200（312,582 bytes）首筆 `2026.12.05` len 92，SHA-256 `c1f60fc6…` 與本機一致，圖片 HTTP 200 且 3,807,478 bytes、SHA-256 `3408367f…` 與本機一致。
 
 ---
 
