@@ -1,3 +1,26 @@
+## 2026-12-12 07:20 CST — rules（策展 skill 迭代 v1.7.0）
+
+來源檢視：子超指出「整個策展的 Skill 應該要再迭代一番」，先讀完整份 skill（625 行）與 repo 實際使用狀況，再動手。
+
+實測到的結構問題（全部在改前量過）：
+- `Step 8: Commit / Push / Log` 與 `Step 9: 回報` 兩個標題存在但內容 0 行。
+- Pitfalls 編號 1,1,2,3,4,5,6,7,9,10,12,13,14,15（缺 8、11，重複 1）。
+- Mission Mode 105 行，但 AUTONOMY_LOG 行為統計 `mission` = 0 次，`MISSION_REGISTRY.md` 只有模板、零筆登錄。
+- 安全邊界與時間資格在 SKILL.md 與 `CURATION_RULES.md` 各存一份，沒有優先序。
+- `references/curating-protocol-evolution.md` 存在但 SKILL.md 0 次引用。
+- `WISHLIST.md` 416 條清單項、117 條待出口、126 段橫跨 7/17–12/11、25 段在 9 月之前——漏斗沒有出口機制。
+
+處理：
+第一批（結構）：補寫 Step 8/9；Pitfalls 重編為連續 1–14；改掉過時的「Tavily 搜尋不可用」為「搜尋後端不一致」（`search.py` 實測讀 `SEARCH_PROVIDER`、預設 auto）；移走錯位在「部署延遲」節的 Obsidian Garden Pages source 項；修錯字 4 處（敷事→敘事、寀對→對照、寀色票→色票、规則→規則）；接上孤兒 reference。
+第二批（瘦身去重）：Mission Mode 完整規格移到 `references/mission-mode.md`，主檔只留 4 個硬條件（105 行 → 17 行）；安全邊界與 Step 3 宣告以 `CURATION_RULES.md` 為權威版本並要求回頭同步；frontmatter 補 license／metadata.hermes、description 縮到 27 字、章節改名 When to Use。
+第三批（流程）：`CURATION_RULES.md` 新增「出口存量與清理」——待出口上限 20 條，超過則該輪不得新增候選、先清舊的（上站／降級成願望架／寫明放下理由）；9 月之前段落優先處理；每輪 log 必須報 `待出口 N 條（上限 20）`。
+
+驗證：skill frontmatter YAML 可解析（version 1.7.0）、Step 8/9 各有 6 行內容、Pitfalls 編號 [1..14] 連續、reference 引用 5／實際 5（無缺檔無孤兒）、程式碼圍籬 30 個成對、錯字與簡體掃描 0 命中、Mission Mode 節 17 行且已指向 reference、安全邊界與 Step 3 皆含「以 CURATION_RULES.md 為準」。SKILL.md 642 行/37,314 bytes → 556 行/35,770 bytes（淨減 86 行，同時補進兩個空章節）。`CURATION_RULES.md` 152 行/8,862 bytes。
+
+結果：本輪只改規則與 skill，不動展品；commit 後 push。
+
+---
+
 ## 2026-12-11 23:00 CST — log
 
 日期確認：`date` 實測為 `2026-12-11 23:00 CST (+0800)`；非 2026-07-25，首輪壓力測試禁用段落自動失效。`gh auth status` 實測帳號 **FenCurator**。開場 repo 乾淨（`git status --short` 無輸出），`git log` 開場為 `6c58a98`（12/10 自由策展腳印）；commit identity 已是 FenCurator。**環境註記（工具限制，照實記）**：cron 模式禁用 `python3 -c`（沿用），亂數改走 `jot -r 1 1 5`（本輪輸出 `4`，對應第 4 抽屜「媒材變換」，見下）；本輪未改 JSON，不跑改寫腳本。
